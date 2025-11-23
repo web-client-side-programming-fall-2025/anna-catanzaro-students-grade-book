@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Averages — Student Gradebook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Average Grades</h1>
+    <a href="{{ url_for('index') }}">← Home</a> | <a href="{{ url_for('students_page') }}">Students</a>
+
+    {% if not averages %}
+      <p>No students added yet.</p>
+    {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Average Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in averages %}
+            <tr>
+              <td>{{ row.name }}</td>
+              <td>
+                {% if row.average is none %}
+                  <em>No grades yet</em>
+                {% else %}
+                  {{ row.average }}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+</body>
+</html>

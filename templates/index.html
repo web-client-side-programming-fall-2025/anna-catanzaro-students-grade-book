@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Welcome to the Student Gradebook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to the Student Gradebook</h1>
+    <p>Student name: <strong>Anna Catanzaro</strong></p>
+
+    <nav class="menu">
+      <a href="{{ url_for('students_page') }}" class="btn">Students</a>
+      <a href="{{ url_for('averages_page') }}" class="btn">Averages</a>
+    </nav>
+
+    <section class="help">
+      <p>Use the <strong>Students</strong> page to add students and grades. Use <strong>Averages</strong> to view each student's average score.</p>
+    </section>
+  </div>
+</body>
+</html>

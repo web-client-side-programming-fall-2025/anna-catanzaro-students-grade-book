@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Students — Student Gradebook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Students</h1>
+    <a href="{{ url_for('index') }}">← Home</a> | <a href="{{ url_for('averages_page') }}">View Averages</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, msg in messages %}
+            <li class="{{ category }}">{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <section class="forms">
+      <div class="form-block">
+        <h2>Add Student</h2>
+        <form method="post">
+          <input type="hidden" name="action" value="add_student">
+          <label>Student name:
+            <input name="student_name" placeholder="e.g., John">
+          </label>
+          <button type="submit">Add Student</button>
+        </form>
+      </div>
+
+      <div class="form-block">
+        <h2>Add Grade</h2>
+        <form method="post">
+          <input type="hidden" name="action" value="add_grade">
+          <label>Student:
+            <select name="student_select">
+              <option value="">-- choose student --</option>
+              {% for s in students %}
+                <option value="{{ s.name }}">{{ s.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>Subject:
+            <input name="subject" placeholder="e.g., Python Programming">
+          </label>
+          <label>Score:
+            <input name="score" placeholder="0-100">
+          </label>
+          <button type="submit">Add Grade</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="list">
+      <h2>Student List & Grades</h2>
+      {% if not students %}
+        <p>No students added yet.</p>
+      {% else %}
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Grades (subject:score)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in students %}
+              <tr>
+                <td>{{ s.name }}</td>
+                <td>
+                  {% if not s.grades %}
+                    <em>No grades yet</em>
+                  {% else %}
+                    <ul>
+                      {% for g in s.grades %}
+                        <li>{{ g.subject }}: {{ g.score }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+    </section>
+  </div>
+</body>
+</html>
